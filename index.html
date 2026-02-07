@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Week for Sadia ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #fff;
+            font-size: 1.3em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .timeline {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            top: 0;
+        }
+
+        .day-card {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+            animation: slideIn 0.6s forwards;
+            opacity: 0;
+        }
+
+        .day-card:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .day-card:nth-child(1) { animation-delay: 0.1s; }
+        .day-card:nth-child(2) { animation-delay: 0.2s; }
+        .day-card:nth-child(3) { animation-delay: 0.3s; }
+        .day-card:nth-child(4) { animation-delay: 0.4s; }
+        .day-card:nth-child(5) { animation-delay: 0.5s; }
+        .day-card:nth-child(6) { animation-delay: 0.6s; }
+        .day-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .card-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 45%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .day-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b9d, #c9184a);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .day-title {
+            color: #c9184a;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-date {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .day-description {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .gift-icon {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #ff6b9d, #c9184a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: scaleIn 0.5s;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #c9184a;
+        }
+
+        .modal-gift {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: rotate 3s linear infinite;
+        }
+
+        .modal h2 {
+            color: #c9184a;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .modal p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .special-message {
+            background: linear-gradient(135deg, #fff5f7, #ffe0e6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #c9184a;
+        }
+
+        .falling-animation {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .day-card,
+            .day-card:nth-child(odd) {
+                flex-direction: row;
+            }
+
+            .card-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .day-number {
+                left: 30px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💕 Valentine's Week Special 💕</h1>
+        <p>7 Days of Love for Sadia</p>
+    </div>
+
+    <div class="timeline">
+        <!-- Day 1: Rose Day -->
+        <div class="day-card">
+            <div class="day-number">1</div>
+            <div class="card-content" onclick="openDay(1)">
+                <h2 class="day-title">🌹 Rose Day</h2>
+                <p class="day-date">February 7th</p>
+                <div class="gift-icon">🌹</div>
+                <p class="day-description">
+                    The week begins with roses, the symbol of love and beauty. Each petal represents a reason why you're special.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 2: Propose Day -->
+        <div class="day-card">
+            <div class="day-number">2</div>
+            <div class="card-content" onclick="openDay(2)">
+                <h2 class="day-title">💍 Propose Day</h2>
+                <p class="day-date">February 8th</p>
+                <div class="gift-icon">💍</div>
+                <p class="day-description">
+                    A day to express feelings and make promises. Every moment with you is a treasure.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 3: Chocolate Day -->
+        <div class="day-card">
+            <div class="day-number">3</div>
+            <div class="card-content" onclick="openDay(3)">
+                <h2 class="day-title">🍫 Chocolate Day</h2>
+                <p class="day-date">February 9th</p>
+                <div class="gift-icon">🍫</div>
+                <p class="day-description">
+                    Sweet like chocolate, our love is a delicious treat that makes life sweeter.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 4: Teddy Day -->
+        <div class="day-card">
+            <div class="day-number">4</div>
+            <div class="card-content" onclick="openDay(4)">
+                <h2 class="day-title">🧸 Teddy Day</h2>
+                <p class="day-date">February 10th</p>
+                <div class="gift-icon">🧸</div>
+                <p class="day-description">
+                    Soft, cuddly, and always there for you - just like my love for you.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 5: Promise Day -->
+        <div class="day-card">
+            <div class="day-number">5</div>
+            <div class="card-content" onclick="openDay(5)">
+                <h2 class="day-title">🤝 Promise Day</h2>
+                <p class="day-date">February 11th</p>
+                <div class="gift-icon">🤝</div>
+                <p class="day-description">
+                    A day to make commitments that last forever. I promise to always cherish you.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 6: Hug Day -->
+        <div class="day-card">
+            <div class="day-number">6</div>
+            <div class="card-content" onclick="openDay(6)">
+                <h2 class="day-title">🤗 Hug Day</h2>
+                <p class="day-date">February 12th</p>
+                <div class="gift-icon">🤗</div>
+                <p class="day-description">
+                    Warm embraces that say more than words ever could. You're my comfort.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 7: Kiss Day -->
+        <div class="day-card">
+            <div class="day-number">7</div>
+            <div class="card-content" onclick="openDay(7)">
+                <h2 class="day-title">💋 Kiss Day</h2>
+                <p class="day-date">February 13th</p>
+                <div class="gift-icon">💋</div>
+                <p class="day-description">
+                    Sealed with a kiss - the perfect ending to a week of love.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+
+        <!-- Day 8: Valentine's Day -->
+        <div class="day-card">
+            <div class="day-number">❤️</div>
+            <div class="card-content" onclick="openDay(8)">
+                <h2 class="day-title">❤️ Valentine's Day</h2>
+                <p class="day-date">February 14th</p>
+                <div class="gift-icon">❤️</div>
+                <p class="day-description">
+                    The grand finale! A celebration of our love, today and always.
+                </p>
+                <button class="open-btn">Open Gift</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for each day -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Audio elements for each day -->
+    <audio id="audio1" loop><source src="rose-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio2" loop><source src="propose-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio3" loop><source src="chocolate-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio4" loop><source src="teddy-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio5" loop><source src="promise-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio6" loop><source src="hug-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio7" loop><source src="kiss-day.mp3" type="audio/mpeg"></audio>
+    <audio id="audio8" loop><source src="valentine-day.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        let currentAudio = null;
+
+        const dayContent = {
+            1: {
+                icon: '🌹',
+                title: 'Rose Day',
+                message: 'A thousand roses for you, Sadia!',
+                description: 'Each rose represents a moment of love, a smile you brought to my face, and a reason why you\'re the most beautiful person in my world. You make every day feel like a garden in full bloom.',
+                emoji: '🌹',
+                color: '#ff6b9d'
+            },
+            2: {
+                icon: '💍',
+                title: 'Propose Day',
+                message: 'Will you be mine forever?',
+                description: 'Today, I want to tell you that you are my dream come true. Every moment with you is magical, and I want to create a lifetime of beautiful memories together. You complete me in every way.',
+                emoji: '💍',
+                color: '#ffd700'
+            },
+            3: {
+                icon: '🍫',
+                title: 'Chocolate Day',
+                message: 'Sweet as chocolate, that\'s our love!',
+                description: 'Life with you is sweeter than the finest chocolate. Your sweetness makes every bitter moment melt away. You\'re the sweetest part of my life, and I can\'t get enough of you!',
+                emoji: '🍫',
+                color: '#8B4513',
+                hasOrder: true
+            },
+            4: {
+                icon: '🧸',
+                title: 'Teddy Day',
+                message: 'Hugs and cuddles forever!',
+                description: 'Just like a teddy bear brings comfort, you bring warmth and joy to my life. I want to hold you close and never let go. You\'re my favorite person to cuddle with!',
+                emoji: '🧸',
+                color: '#DEB887'
+            },
+            5: {
+                icon: '🤝',
+                title: 'Promise Day',
+                message: 'My promises to you, Sadia',
+                description: 'I promise to love you unconditionally, to support you in all your dreams, to make you smile every single day, to be your best friend and partner, and to cherish every moment we share together. Forever and always.',
+                emoji: '💖',
+                color: '#ff1493'
+            },
+            6: {
+                icon: '🤗',
+                title: 'Hug Day',
+                message: 'In your arms, I found home',
+                description: 'Your hugs are my safe place, my comfort zone, my happy place. When you hold me, the world feels perfect. I could stay in your embrace forever and never want to leave.',
+                emoji: '🤗',
+                color: '#ff69b4'
+            },
+            7: {
+                icon: '💋',
+                title: 'Kiss Day',
+                message: 'Sealed with love and kisses',
+                description: 'Every kiss with you feels like the first time - magical, sweet, and full of love. You take my breath away, and I fall for you more with each passing moment.',
+                emoji: '💋',
+                color: '#dc143c'
+            },
+            8: {
+                icon: '❤️',
+                title: 'Valentine\'s Day',
+                message: 'Happy Valentine\'s Day, My Love!',
+                description: 'This is our day, Sadia! Thank you for being my Valentine, my love, my everything. You make my heart skip a beat, my life complete, and my days filled with endless joy. I love you more than words can express. Here\'s to us and our beautiful journey together! ❤️',
+                emoji: '❤️',
+                color: '#ff0000'
+            }
+        };
+
+        function createFallingEmojis(emoji, count = 50) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const fallingEmoji = document.createElement('div');
+                    fallingEmoji.className = 'falling-animation';
+                    fallingEmoji.textContent = emoji;
+                    fallingEmoji.style.left = Math.random() * 100 + 'vw';
+                    fallingEmoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    fallingEmoji.style.animation = `fall ${Math.random() * 3 + 4}s linear forwards`;
+                    document.body.appendChild(fallingEmoji);
+
+                    setTimeout(() => fallingEmoji.remove(), 7000);
+                }, i * 100);
+            }
+        }
+
+        function openDay(day) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modalBody');
+            const content = dayContent[day];
+
+            // Stop any currently playing audio
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+
+            // Play the audio for this day
+            currentAudio = document.getElementById('audio' + day);
+            currentAudio.play().catch(e => console.log('Audio play failed:', e));
+
+            modalBody.innerHTML = `
+                <div class="modal-gift">${content.icon}</div>
+                <h2 style="color: ${content.color}">${content.message}</h2>
+                <p>${content.description}</p>
+                ${content.hasOrder ? `
+                    <div id="orderSection" style="margin: 30px 0;">
+                        <div style="background: linear-gradient(135deg, #fff5e6, #ffe8cc); padding: 25px; border-radius: 15px; margin: 20px 0;">
+                            <h3 style="color: #8B4513; margin-bottom: 15px;">🍫 Your Sweet Surprise!</h3>
+                            <div style="display: flex; gap: 20px; justify-content: center; margin: 20px 0; flex-wrap: wrap;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 4em;">🍫</div>
+                                    <p style="font-weight: bold; color: #8B4513;">Snickers</p>
+                                </div>
+                                <div style="font-size: 3em; align-self: center;">+</div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 4em;">🍫</div>
+                                    <p style="font-weight: bold; color: #8B4513;">Dairy Milk</p>
+                                </div>
+                            </div>
+                            <button onclick="placeChocolateOrder()" style="background: linear-gradient(135deg, #8B4513, #D2691E); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 1.1em; cursor: pointer; margin-top: 15px; font-family: Georgia, serif; transition: all 0.3s;">
+                                🎁 Click to Claim the Gift
+                            </button>
+                            <div id="orderStatus" style="margin-top: 15px; font-weight: bold;"></div>
+                        </div>
+                    </div>
+                ` : ''}
+                <div class="special-message">
+                    <strong>💝 Special Note:</strong><br>
+                    You mean the world to me, Sadia. Thank you for being you!
+                </div>
+            `;
+
+            modal.classList.add('active');
+            createFallingEmojis(content.emoji, 60);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            
+            // Stop the audio when modal closes
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Create some ambient hearts on load
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'falling-animation';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = '20px';
+            heart.style.animation = 'fall 8s linear forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }, 2000);
+
+        // Chocolate Order Function
+        function placeChocolateOrder() {
+            const orderStatus = document.getElementById('orderStatus');
+            
+            // Show loading animation
+            orderStatus.innerHTML = '<div style="color: #8B4513;">🍫 Processing your order...</div>';
+            
+            // Simulate order placement
+            setTimeout(() => {
+                // Create celebration animation
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        const choco = document.createElement('div');
+                        choco.className = 'falling-animation';
+                        choco.textContent = ['🍫', '🍬', '🍭'][Math.floor(Math.random() * 3)];
+                        choco.style.left = Math.random() * 100 + 'vw';
+                        choco.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                        choco.style.animation = `fall ${Math.random() * 3 + 3}s linear forwards`;
+                        document.body.appendChild(choco);
+                        setTimeout(() => choco.remove(), 6000);
+                    }, i * 50);
+                }
+                
+                orderStatus.innerHTML = `
+                    <div style="color: #28a745; font-size: 1.2em;">
+                        ✅ Order Confirmed!<br>
+                        <span style="font-size: 0.9em;">Snickers + Dairy Milk arriving soon! 🚚💝</span>
+                    </div>
+                `;
+
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
